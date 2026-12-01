@@ -35,17 +35,21 @@
 
 ```mermaid
 flowchart LR
-    D["Discord 測試頻道"] -->|新訊息| B["Python Bot"]
-    B -->|最新訊息與最近最多 8 則前文| G["Gemini API"]
-    G -->|風險分類| B
-    B -->|高風險且通過冷卻才回覆| D
-    B -->|警告發送成功後寫入| M[("MySQL")]
-    R["React 查詢頁"] -->|分類與頁碼| F["Flask API"]
-    F -->|SQL 查詢| M
-    F -->|JSON 紀錄| R
+    D["Discord"] <-->|訊息與警告| B["Python Bot"]
+    B <-->|送出文字／回傳分類| G["Gemini"]
+    B -->|寫入警告| M[("MySQL")]
+    M <-->|SQL| F["Flask API"]
+    F <-->|HTTP／JSON| R["React 查詢頁"]
+
+    classDef blue fill:#E8F1FB,stroke:#7599BF,color:#183B60
+    classDef core fill:#234A76,stroke:#234A76,color:#FFFFFF
+    class D,G,M,F,R blue
+    class B core
 ```
 
-Gemini 負責分類，Python 決定是否發警告。**同一使用者、同一類風險在五分鐘內最多提醒一次**，其他分類各自計算冷卻。網頁透過 Flask 查詢已存的警告。
+**AI 防詐流程**　Discord Gateway 通知 Bot 有新訊息 → Bot 把最新訊息與最近最多 8 則前文送給 Gemini → Gemini 判讀並回傳風險分類 → Bot 檢查五分鐘冷卻 → 符合條件就回覆 Discord，發送成功後寫入 MySQL。
+
+**五分鐘冷卻**　同一使用者收到付款風險警告後，五分鐘內不會再收到同類警告。若期間又觸發釣魚風險，仍可發出提醒，因為不同分類各自計時。
 
 **使用技術**　Python · discord.py · Gemini API · MySQL · Flask · React · Vite
 
@@ -130,7 +134,9 @@ Discord → 頻道及作者篩選 → 最新訊息與最近最多八則聊天文
 
 ### 第三階段 · 警示紀錄與查詢頁面
 
-Discord 警告發出後，Bot 將風險分類、發送時間與 Discord 訊息 ID 寫入 MySQL。網頁透過 Flask 讀取紀錄，可依分類篩選、翻頁，並開啟 Discord 原訊息。
+Discord 警告發出後，Bot 將風險分類、發送時間與 Discord 訊息 ID 寫入 MySQL。網頁透過 Flask 讀取紀錄，可依分類與發送時間篩選、翻頁，並開啟 Discord 原訊息。
+
+日期預設為全部。選擇日期後會立即顯示該日紀錄，可再用開始或結束時間縮小範圍。清空日期會同時清空兩個時間欄位，風險分類會保留。日期時間以瀏覽器的本機時區為準，結束時間包含選定分鐘內的紀錄。
 
 #### 本機啟動
 

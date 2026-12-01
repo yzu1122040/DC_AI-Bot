@@ -50,18 +50,28 @@ class AlertStore:
                   warned_at.astimezone(timezone.utc).replace(tzinfo=None)))
             conn.commit()
 
-    def list_alerts(self, category: str | None, limit: int, offset: int) -> list[dict]:
+    def list_alerts(self, category: str | None, limit: int, offset: int, *,
+                    start: datetime | None = None, before: datetime | None = None) -> list[dict]:
         query = """
             SELECT warning_id, guild_id, channel_id, message_id, category, warned_at
             FROM alerts
         """
-        params = (limit, offset)
+        conditions = []
+        params = []
         if category is not None:
-            query += " WHERE category = %s"
-            params = (category, *params)
+            conditions.append("category = %s")
+            params.append(category)
+        if start is not None:
+            conditions.append("warned_at >= %s")
+            params.append(start)
+        if before is not None:
+            conditions.append("warned_at < %s")
+            params.append(before)
+        if conditions:
+            query += " WHERE " + " AND ".join(conditions)
         query += " ORDER BY warned_at DESC, warning_id DESC LIMIT %s OFFSET %s"
         with closing(mysql.connector.connect(**self.options)) as conn, closing(conn.cursor(dictionary=True)) as cursor:
-            cursor.execute(query, params)
+            cursor.execute(query, (*params, limit, offset))
             return [
                 {
                     "id": str(row["warning_id"]),

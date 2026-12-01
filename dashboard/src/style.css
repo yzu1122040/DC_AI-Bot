@@ -10,10 +10,12 @@ main { max-width: 68rem; margin: auto; padding: clamp(2rem, 7vw, 6rem) 1.25rem; 
 header { border-bottom: 1px solid #d9d3c9; margin-bottom: 2rem; padding-bottom: 1.5rem; }
 h1 { font-size: clamp(1.8rem, 4vw, 3rem); margin: 0; letter-spacing: -.04em; }
 header p { color: #57534c; margin: .75rem 0 0; }
-.toolbar, nav { display: flex; flex-wrap: wrap; align-items: end; gap: .75rem; }
+.toolbar, .time-filter, nav { display: flex; flex-wrap: wrap; align-items: end; gap: .75rem; }
 .toolbar { justify-content: space-between; margin-bottom: 1.25rem; }
+.time-filter { margin-bottom: 1.25rem; }
+input:disabled { opacity: .5; }
 label { display: grid; gap: .35rem; max-width: 100%; font-size: .875rem; }
-button, select { font: inherit; padding: .55rem .8rem; border-radius: .5rem; border: 1px solid #a9a59a; background: #fff; color: inherit; }
+button, select, input { font: inherit; padding: .55rem .8rem; border-radius: .5rem; border: 1px solid #a9a59a; background: #fff; color: inherit; max-width: 100%; }
 button { cursor: pointer; }
 button:disabled { opacity: .5; cursor: default; }
 .status, .table-scroll { background: #fff; border: 1px solid #ddd8cf; border-radius: .7rem; }
