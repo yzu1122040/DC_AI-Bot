@@ -12,7 +12,6 @@ from .storage import AlertStore
 
 logger = logging.getLogger(__name__)
 CONTEXT_SIZE = 8
-CONTEXT_AGE_SECONDS = 300
 WARNING_COOLDOWN_SECONDS = 300
 MAX_PENDING_ANALYSES = 10
 
@@ -67,11 +66,8 @@ class ScamAlertClient(discord.Client):
         if not content or self.analyzer is None:
             return
 
-        now = monotonic()
-        while self.recent_messages and now - self.recent_messages[0][0] >= CONTEXT_AGE_SECONDS:
-            self.recent_messages.popleft()
-        previous = [(author_id, text) for _, author_id, text in self.recent_messages]
-        self.recent_messages.append((now, message.author.id, content))
+        previous = list(self.recent_messages)
+        self.recent_messages.append((message.author.id, content))
 
         if self.pending_analyses >= MAX_PENDING_ANALYSES:
             logger.warning("判讀待處理訊息已滿，略過本次判讀")
@@ -87,8 +83,6 @@ class ScamAlertClient(discord.Client):
         self.pending_analyses += 1
         try:
             async with self.analysis_lock:
-                if monotonic() - now >= CONTEXT_AGE_SECONDS:
-                    return
                 category = await self.analyzer.classify(history, current)
                 if category is None:
                     return

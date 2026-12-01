@@ -63,7 +63,7 @@
         <mxCell id="eligible" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=17;" value="符合判讀條件？" vertex="1">
           <mxGeometry height="82" width="270" x="315" y="185" as="geometry" />
         </mxCell>
-        <mxCell id="llm" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#bac8d3;strokeColor=#23445d;fontSize=17;" value="將最新訊息＋前五分鐘內最多 8 則聊天文字送給 Gemini" vertex="1">
+        <mxCell id="llm" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#bac8d3;strokeColor=#23445d;fontSize=17;" value="將最新訊息＋最近最多 8 則聊天文字送給 Gemini" vertex="1">
           <mxGeometry height="62" width="390" x="255" y="305" as="geometry" />
         </mxCell>
         <mxCell id="risk" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=17;" value="判為高風險？" vertex="1">
