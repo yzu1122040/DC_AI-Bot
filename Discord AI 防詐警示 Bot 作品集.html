@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Discord AI 防詐警示 Bot｜作品集</title>
+  <style>
+    :root { color-scheme: light; font: 16px/1.7 system-ui, "Microsoft JhengHei", sans-serif; color: #2a241e; background: #f8f6f1; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    main { width: min(69rem, 100% - 3rem); margin: auto; }
+    header { padding: clamp(3rem, 8vw, 7rem) 0 2.5rem; }
+    h1 { margin: 0 0 1rem; font-size: clamp(2rem, 4.8vw, 4rem); line-height: 1.13; letter-spacing: -.05em; }
+    p { margin: 0; max-width: 52rem; }
+    section { padding: 2.5rem 0; border-top: 1px solid #d9d1c4; }
+    .section-title { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin: 0 0 1.5rem; padding-bottom: 1rem; border-bottom: 1px solid #e0d9ce; }
+    h2 { margin: 0; font-size: clamp(1.4rem, 3vw, 2rem); font-weight: 630; }
+    .section-title span, dt { color: #6b5b4a; }
+    .section-title span { font-size: .875rem; letter-spacing: .08em; text-align: right; }
+    dl, dd { margin: 0; }
+    .skills > div { display: grid; grid-template-columns: 14rem 1fr; align-items: center; gap: .75rem 1rem; padding: .8rem 0; }
+    .chips { display: flex; flex-wrap: wrap; gap: .55rem; }
+    .chips span { border: 1px solid #cfc4b5; color: #514336; background: #fbf9f4; border-radius: 999px; padding: .32rem .95rem; }
+    ul { margin: 0; padding-left: 1.4rem; }
+    li { padding: .7rem 0 .7rem .35rem; }
+    li + li { border-top: 1px solid #e0d9ce; }
+    .architecture img { display: block; max-width: 100%; height: auto; margin: 0 0 1rem; }
+    a { color: #234a76; text-underline-offset: .2em; }
+    @media (max-width: 40rem) {
+      .skills > div { grid-template-columns: 1fr; }
+      main { width: calc(100% - 2rem); }
+    }
+    @media print {
+      :root { font-size: 12px; }
+      header, section { padding: 1rem 0; }
+      section { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Discord AI 防詐警示 Bot</h1>
+    <p>個人 Side Project。即時接收指定 Discord 頻道的訊息，結合近期對話判讀詐騙風險，在原訊息下方提醒使用者查證。已發出的警告可在網頁依分類查詢。</p>
+  </header>
+
+  <section aria-labelledby="stack">
+    <div class="section-title"><h2 id="stack">使用技術</h2><span lang="en">TECH STACK</span></div>
+    <dl class="skills">
+      <div><dt>程式語言／非同步</dt><dd class="chips"><span>Python</span><span>asyncio</span></dd></div>
+      <div><dt>Discord 整合</dt><dd class="chips"><span>discord.py</span><span>Discord Gateway</span><span>Discord HTTP API</span></dd></div>
+      <div><dt>AI 判讀／資料交換</dt><dd class="chips"><span>Gemini API</span><span>aiohttp</span><span>JSON</span></dd></div>
+      <div><dt>後端／資料庫</dt><dd class="chips"><span>Flask</span><span>MySQL</span><span>SQL</span></dd></div>
+      <div><dt>前端／網頁</dt><dd class="chips"><span>React</span><span>Vite</span><span>CSS</span></dd></div>
+      <div><dt>設定／版本控制</dt><dd class="chips"><span>python-dotenv</span><span>Git</span></dd></div>
+    </dl>
+  </section>
+
+  <section aria-labelledby="highlights">
+    <div class="section-title"><h2 id="highlights">專案亮點</h2><span lang="en">HIGHLIGHTS</span></div>
+    <ul>
+      <li><strong>即時判讀聊天脈絡。</strong> 透過 Discord Gateway 收到新訊息，將最新訊息和前五分鐘內最多八則聊天文字交給 Gemini。</li>
+      <li><strong>以六種分類管理警告。</strong> 包含憑證索取、誘導付款、投資詐騙、釣魚、冒用身分與其他疑似詐騙。Python 驗證 JSON 分類後才發送固定警告文案。</li>
+      <li><strong>降低重複提醒。</strong> 同一使用者與同一風險分類進入五分鐘冷卻，避免短時間反覆警告。</li>
+      <li><strong>保留可查詢的警示紀錄。</strong> Discord 回覆成功後寫入 MySQL，透過 Flask 與 React 提供分類篩選、分頁和原訊息連結。</li>
+    </ul>
+  </section>
+
+  <section class="architecture" aria-labelledby="architecture">
+    <div class="section-title"><h2 id="architecture">系統架構與流程</h2><span lang="en">ARCHITECTURE</span></div>
+    <!-- 在此加入自己的圖片，例如 <img src="architecture.png" alt="系統架構圖"> -->
+  </section>
+
+  <section class="demo" aria-labelledby="demo">
+    <div class="section-title"><h2 id="demo">實測結果</h2><span lang="en">DEMO</span></div>
+    <p>已在 Discord 驗證指定頻道收發。測試中，Bot 發出一則 <code>payment</code> 付款風險警告，並在 MySQL Workbench 查到對應紀錄。React 已完成建置，本機頁面與 Flask 查詢 API 已驗證可載入。</p>
+  </section>
+
+  <section aria-labelledby="next">
+    <div class="section-title"><h2 id="next">待優化</h2><span lang="en">NEXT STEPS</span></div>
+    <ul>
+      <li><strong>判讀品質與用量。</strong> 建立標註測試集，量測誤報、漏報及 token 用量，再評估縮短脈絡或加入本地初篩。</li>
+      <li><strong>事件去重與寫入可靠性。</strong> 評估用事件指紋區分同類事件，並補上 MySQL 寫入重試。</li>
+      <li><strong>公開部署與資料保護。</strong> 加入帳號登入與資料存取限制，評估送往 API 前的敏感文字遮罩。</li>
+    </ul>
+  </section>
+</main>
+</body>
+</html>

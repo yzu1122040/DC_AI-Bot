@@ -1,0 +1,132 @@
+<mxfile host="Electron" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/29.6.6 Chrome/144.0.7559.236 Electron/40.8.4 Safari/537.36" version="29.6.6" pages="2">
+  <diagram id="architecture" name="系統架構">
+    <mxGraphModel dx="1213" dy="828" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="700" background="#FBF9F5" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=32;fontStyle=1;fontColor=#252823;" value="Discord AI 防詐警示 Bot｜系統架構" vertex="1">
+          <mxGeometry height="52" width="1080" x="60" y="34" as="geometry" />
+        </mxCell>
+        <mxCell id="discord" parent="1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=18;spacing=12;" value="&lt;b&gt;Discord 測試頻道&lt;/b&gt;&lt;br&gt;真人訊息與 Bot 警告" vertex="1">
+          <mxGeometry height="116" width="245" x="60" y="222" as="geometry" />
+        </mxCell>
+        <mxCell id="bot" parent="1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#035391;strokeColor=#001DBC;fontSize=17;spacing=12;fontColor=#ffffff;" value="&lt;b&gt;Python Bot&lt;/b&gt;&lt;br&gt;discord.py · asyncio&lt;br&gt;頻道篩選、聊天脈絡、五分鐘冷卻" vertex="1">
+          <mxGeometry height="140" width="290" x="480" y="210" as="geometry" />
+        </mxCell>
+        <mxCell id="gemini" parent="1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=18;spacing=12;" value="&lt;b&gt;Gemini API&lt;/b&gt;&lt;br&gt;判讀最新訊息的風險分類" vertex="1">
+          <mxGeometry height="116" width="210" x="930" y="222" as="geometry" />
+        </mxCell>
+        <mxCell id="mysql" parent="1" style="shape=cylinder3;boundedLbl=1;backgroundOutline=1;whiteSpace=wrap;html=1;size=16;fillColor=#F2E9E0;strokeColor=#AA9079;fontColor=#4C392D;fontSize=18;spacing=8;" value="&lt;b&gt;MySQL&lt;/b&gt;&lt;br&gt;alerts 警示資料表" vertex="1">
+          <mxGeometry height="105" width="218" x="516" y="482" as="geometry" />
+        </mxCell>
+        <mxCell id="flask" parent="1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#F2E9E0;strokeColor=#AA9079;fontColor=#4C392D;fontSize=18;spacing=12;" value="&lt;b&gt;Flask API&lt;/b&gt;&lt;br&gt;分類篩選與分頁" vertex="1">
+          <mxGeometry height="90" width="160" x="276" y="490" as="geometry" />
+        </mxCell>
+        <mxCell id="react" parent="1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#F2E9E0;strokeColor=#AA9079;fontColor=#4C392D;fontSize=18;spacing=12;" value="&lt;b&gt;React + Vite&lt;/b&gt;&lt;br&gt;警示紀錄頁" vertex="1">
+          <mxGeometry height="90" width="136" x="60" y="490" as="geometry" />
+        </mxCell>
+        <mxCell id="stream" edge="1" parent="1" source="discord" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#5C5373;strokeWidth=2;fontSize=14;labelBackgroundColor=#FBF9F5;exitX=1;exitY=0.25;entryX=0;entryY=0.293;" target="bot" value="Gateway 新訊息">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="reply" edge="1" parent="1" source="bot" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#5C5373;strokeWidth=2;fontSize=14;labelBackgroundColor=#FBF9F5;exitX=0;exitY=0.707;entryX=1;entryY=0.75;" target="discord" value="HTTP API 警告回覆">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="request" edge="1" parent="1" source="bot" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#466C60;strokeWidth=2;fontSize=12;labelBackgroundColor=#FBF9F5;exitX=1;exitY=0.293;entryX=0;entryY=0.25;" target="gemini" value="最新訊息＋近 8 則聊天文字">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="classification" edge="1" parent="1" source="gemini" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#466C60;strokeWidth=2;fontSize=14;labelBackgroundColor=#FBF9F5;exitX=0;exitY=0.75;entryX=1;entryY=0.707;" target="bot" value="JSON 風險分類">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="insert" edge="1" parent="1" source="bot" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#82664F;strokeWidth=2;fontSize=14;labelBackgroundColor=#FBF9F5;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="mysql" value="警告發送成功後寫入">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sql" edge="1" parent="1" source="flask" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=block;startFill=1;endArrow=block;endFill=1;strokeColor=#82664F;strokeWidth=2;fontSize=14;labelBackgroundColor=#FBF9F5;exitX=1;exitY=0.5;entryX=0;entryY=0.505;" target="mysql" value="SQL">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="http" edge="1" parent="1" source="react" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=block;startFill=1;endArrow=block;endFill=1;strokeColor=#82664F;strokeWidth=2;fontSize=14;labelBackgroundColor=#FBF9F5;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="flask" value="HTTP">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="warning-flow" name="警告流程">
+    <mxGraphModel dx="1427" dy="974" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="940" pageHeight="1020" background="#FBF9F5" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=28;fontStyle=1;fontColor=#252823;" value="Discord AI 防詐警示 Bot｜警告流程" vertex="1">
+          <mxGeometry height="50" width="790" x="65" y="32" as="geometry" />
+        </mxCell>
+        <mxCell id="start" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#bac8d3;strokeColor=#23445d;fontSize=17;" value="收到 Discord 新訊息" vertex="1">
+          <mxGeometry height="56" width="300" x="300" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="eligible" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=17;" value="符合判讀條件？" vertex="1">
+          <mxGeometry height="82" width="270" x="315" y="185" as="geometry" />
+        </mxCell>
+        <mxCell id="llm" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#bac8d3;strokeColor=#23445d;fontSize=17;" value="將最新訊息＋前五分鐘內最多 8 則聊天文字送給 Gemini" vertex="1">
+          <mxGeometry height="62" width="390" x="255" y="305" as="geometry" />
+        </mxCell>
+        <mxCell id="risk" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=17;" value="判為高風險？" vertex="1">
+          <mxGeometry height="82" width="270" x="315" y="395" as="geometry" />
+        </mxCell>
+        <mxCell id="cool" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=17;" value="仍在五分鐘冷卻內？" vertex="1">
+          <mxGeometry height="82" width="270" x="315" y="520" as="geometry" />
+        </mxCell>
+        <mxCell id="warn" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#bac8d3;strokeColor=#23445d;fontSize=17;" value="回覆 Discord 防詐提醒" vertex="1">
+          <mxGeometry height="56" width="300" x="300" y="645" as="geometry" />
+        </mxCell>
+        <mxCell id="sent" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=17;" value="Discord 回覆成功？" vertex="1">
+          <mxGeometry height="82" width="270" x="315" y="730" as="geometry" />
+        </mxCell>
+        <mxCell id="save" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#bac8d3;strokeColor=#23445d;fontSize=17;" value="寫入 MySQL 警告紀錄" vertex="1">
+          <mxGeometry height="56" width="300" x="300" y="855" as="geometry" />
+        </mxCell>
+        <mxCell id="skip1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#bac8d3;strokeColor=#23445d;fontSize=17;" value="略過 AI 判讀" vertex="1">
+          <mxGeometry height="48" width="192" x="685" y="202" as="geometry" />
+        </mxCell>
+        <mxCell id="skip2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#bac8d3;strokeColor=#23445d;fontSize=17;" value="結束，無警告" vertex="1">
+          <mxGeometry height="48" width="192" x="685" y="412" as="geometry" />
+        </mxCell>
+        <mxCell id="skip3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#bac8d3;strokeColor=#23445d;fontSize=17;" value="略過重複警告" vertex="1">
+          <mxGeometry height="48" width="192" x="685" y="537" as="geometry" />
+        </mxCell>
+        <mxCell id="skip4" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#bac8d3;strokeColor=#23445d;fontSize=17;" value="結束，無紀錄" vertex="1">
+          <mxGeometry height="48" width="192" x="685" y="747" as="geometry" />
+        </mxCell>
+        <mxCell id="edge0" edge="1" parent="1" source="start" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;strokeColor=#546579;strokeWidth=2;fontSize=14;labelBackgroundColor=#FBF9F5;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="eligible" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge1" edge="1" parent="1" source="eligible" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;strokeColor=#546579;strokeWidth=2;fontSize=14;labelBackgroundColor=#FBF9F5;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="llm" value="是">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge2" edge="1" parent="1" source="eligible" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;strokeColor=#546579;strokeWidth=2;fontSize=14;labelBackgroundColor=#FBF9F5;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="skip1" value="否">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge3" edge="1" parent="1" source="llm" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;strokeColor=#546579;strokeWidth=2;fontSize=14;labelBackgroundColor=#FBF9F5;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="risk" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge4" edge="1" parent="1" source="risk" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;strokeColor=#546579;strokeWidth=2;fontSize=14;labelBackgroundColor=#FBF9F5;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="cool" value="是">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge5" edge="1" parent="1" source="risk" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;strokeColor=#546579;strokeWidth=2;fontSize=14;labelBackgroundColor=#FBF9F5;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="skip2" value="否／判讀失敗">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge6" edge="1" parent="1" source="cool" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;strokeColor=#546579;strokeWidth=2;fontSize=14;labelBackgroundColor=#FBF9F5;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="warn" value="否">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge7" edge="1" parent="1" source="cool" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;strokeColor=#546579;strokeWidth=2;fontSize=14;labelBackgroundColor=#FBF9F5;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="skip3" value="是">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge8" edge="1" parent="1" source="warn" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;strokeColor=#546579;strokeWidth=2;fontSize=14;labelBackgroundColor=#FBF9F5;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="sent" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge9" edge="1" parent="1" source="sent" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;strokeColor=#546579;strokeWidth=2;fontSize=14;labelBackgroundColor=#FBF9F5;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="save" value="是">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge10" edge="1" parent="1" source="sent" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;strokeColor=#546579;strokeWidth=2;fontSize=14;labelBackgroundColor=#FBF9F5;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="skip4" value="否">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
