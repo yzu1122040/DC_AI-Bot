@@ -33,19 +33,7 @@
 
 ## 系統架構
 
-```mermaid
-flowchart LR
-    D["Discord"] <-->|訊息與警告| B["Python Bot"]
-    B <-->|送出文字／回傳分類| G["Gemini"]
-    B -->|寫入警告| M[("MySQL")]
-    M <-->|SQL| F["Flask API"]
-    F <-->|HTTP／JSON| R["React 查詢頁"]
-
-    classDef blue fill:#E8F1FB,stroke:#7599BF,color:#183B60
-    classDef core fill:#234A76,stroke:#234A76,color:#FFFFFF
-    class D,G,M,F,R blue
-    class B core
-```
+![系統架構分為即時判讀與紀錄查詢。Bot 與 Discord、Gemini 交換資料，警告發送成功後寫入 MySQL，React 透過 Flask 查詢紀錄。](docs/system-architecture.png)
 
 **AI 防詐流程**　Discord Gateway 通知 Bot 有新訊息 → Bot 把最新訊息與最近最多 8 則前文送給 Gemini → Gemini 判讀並回傳風險分類 → Bot 檢查五分鐘冷卻 → 符合條件就回覆 Discord，發送成功後寫入 MySQL。
 
@@ -72,7 +60,7 @@ flowchart LR
 
 #### 2. 虛擬環境與套件
 
-本機已建立 `.venv` 並裝好套件，可直接使用第 6 步的啟動指令。在另一台 Windows 電腦重建時，使用已安裝 Python 3.12 的 PowerShell，於專案根目錄執行下列指令。Python 將套件安裝在專案的 `.venv`，啟動時也從該環境載入套件。
+在 Windows 上安裝 Python 3.12 後，使用 PowerShell 進入下載的專案根目錄，也就是含有 `README.md` 和 `requirements.txt` 的資料夾。執行下列指令建立 `.venv` 並安裝套件。
 
 ```powershell
 py -3.12 -m venv .venv
@@ -140,27 +128,18 @@ Discord 警告發出後，Bot 將風險分類、發送時間與 Discord 訊息 I
 
 #### 本機啟動
 
-在 `.env` 設定 MySQL 連線，欄位見 `.env.example`。可以用既有的 MySQL 8.4，先建立資料庫與有建立資料表、查詢及寫入資料權限的使用者。若已安裝 Docker，可填寫 `MYSQL_PASSWORD` 後使用 `docker compose up -d mysql`，等待 MySQL 就緒。
+依 `.env.example` 設定自己的 MySQL 連線。若已安裝 Docker，在 `.env` 設定 `MYSQL_PASSWORD`，於專案根目錄執行 `docker compose up -d mysql`，等待 MySQL 就緒。也可以使用既有的 MySQL 8.4，先建立資料庫和具備建表、查詢與寫入權限的使用者，再把對應的主機、連接埠、資料庫名稱和帳密填入 `.env`。
 
 在專案根目錄執行下列指令，前端建置需要 Node.js 20.19+ 或 22.12+ 的受支援版本。
 
 ```powershell
-uv pip install --python .\.venv\Scripts\python.exe -r requirements.txt
 .\.venv\Scripts\python.exe -m flask --app scam_alert_bot.dashboard init-db
 npm --prefix dashboard ci
 npm --prefix dashboard run build
 .\.venv\Scripts\python.exe -m flask --app scam_alert_bot.dashboard run --host 127.0.0.1
 ```
 
-開啟 [本機警示頁面](http://127.0.0.1:5000/)，另開終端機啟動 Bot。Bot 發出警告後，點「重新整理」查看新紀錄。這個查詢服務供本機展示使用，公開部署前需要加上身分驗證與存取控制。
-
-這台電腦已備妥專案專用的 MySQL，連接埠是 `33317`，連線設定已寫入本機 `.env`。若資料庫停止，可從 `outputs` 執行下列指令重啟，並保持該視窗開啟。程式和資料位在同層的 `work` 下。
-
-```powershell
-$mysql = (Resolve-Path '../work/mysql-8.4.13-winx64').Path
-$data = (Resolve-Path '../work/mysql-data').Path
-& "$mysql/bin/mysqld.exe" --no-defaults "--basedir=$mysql" "--datadir=$data" --port=33317 --bind-address=127.0.0.1 --mysqlx=OFF --console
-```
+Flask 啟動後，在同一台電腦開啟 [警示紀錄頁](http://127.0.0.1:5000/)。要驗證新警告寫入，另開終端機啟動 Bot，在 Discord 測試頻道傳送虛構案例。Bot 發出提醒後，回到網頁按「重新整理」查看紀錄。公開部署前需要加上身分驗證與存取控制。
 
 - `GET /api/alerts?page=1` 依警告時間降冪分頁，每頁二十筆。可加上 `category=credentials` 篩選。
 - `GET /api/categories` 回傳可用分類與顯示名稱。
